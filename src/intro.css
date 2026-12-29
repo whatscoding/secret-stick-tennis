@@ -1,0 +1,32 @@
+
+#flashcard{inset:0;display:grid;place-items:center}
+.cutin{height:min(48%,390rem);width:109%;position:relative;overflow:hidden;transform:translateX(-4%) rotate(-5deg);background:#031835;box-shadow:0 0 0 7rem white,0 0 0 13rem var(--power),0 0 120rem 79rem #05132e88;animation:impact .6s var(--ease) both}
+.manga{position:absolute;inset:0;background:repeating-linear-gradient(-3deg,transparent 0 13rem,#041334 14rem 15rem,transparent 16rem 26rem,#ffffff3d 27rem 28rem),linear-gradient(50deg,var(--power),#021332 84%)}
+.manga .hero{position:absolute;left:0;top:0;width:63%;translate:0 -12%;mask-image:linear-gradient(90deg,black 69%,transparent)}
+.manga:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-3deg,transparent 0 4%,#fff2 4.15%,transparent 4.36%,transparent 5.3%);mix-blend-mode:overlay}
+.slashTitle{position:absolute;right:15%;top:50%;translate:0 -50%;text-shadow:4rem 5rem #03102b,0 0 30rem #041130;color:white}
+.slashTitle small{color:var(--power);font:italic 800 46rem/.93 Game;display:flex;align-items:center;gap:8rem;justify-content:flex-end}
+.slashTitle h1{font-size:min(8vw,132rem);line-height:.95;letter-spacing:-1.2rem;-webkit-text-stroke:9rem #071534;paint-order:stroke fill}
+@keyframes impact{0%{opacity:.44;transform:translateX(-100%) rotate(-5deg) scaleY(.25)}16%{opacity:1;transform:translateX(-5%) rotate(-5deg) scaleY(1)}96%{opacity:1;transform:translateX(-.5%) rotate(-5deg)}100%{opacity:0;transform:translateX(8%) rotate(-5deg) scaleY(.7)}}
+.intro{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#041433d4,#0c3879a0,#041733da),var(--scene) center / cover;z-index:6;cursor:pointer;pointer-events:auto;animation:leave .2s 1.48s both}
+.training .intro{animation-delay:.78s}
+@keyframes leave{to{opacity:0}}
+.vs-players{position:absolute;inset:7% 0 20%;display:flex;justify-content:center;align-items:center;filter:drop-shadow(0 16rem 19rem #02143577)}
+.intro-player{position:relative;width:49%;max-width:812rem;height:94%;overflow:hidden;clip-path:polygon(0 0,100% 0,85% 100%,0 100%);background:linear-gradient(113deg,#031432 22%,var(--power));border-bottom:7rem solid var(--power);animation:versus .42s var(--ease) both}
+.intro-player .hero{position:absolute;width:100%;top:-7%;left:0}
+.intro-player:after{position:absolute;inset:0;content:"";background:linear-gradient(0deg,#07132c 1%,#061437b0 21%,transparent 50%)}
+.intro-player:last-child{clip-path:polygon(15% 0,100% 0,100% 100%,0 100%);margin-left:-6.4%;animation-name:away}
+.who{position:absolute;left:14%;bottom:8%;z-index:3;text-shadow:0 3rem .16em #011230}
+.intro-player:last-child .who{left:auto;right:14%;text-align:right}
+.who h2{font-size:min(8.45vw,117rem);line-height:.93;letter-spacing:.51rem}
+.who small,.who b{font:italic 800 32rem/1 Game;letter-spacing:1.4rem;color:var(--lime)}
+.who b{display:block;margin-top:9rem;color:var(--icy)}
+.vs-players>strong{position:absolute;top:50%;left:50%;translate:-50% -50%;font:italic 800 188rem/1 Game;color:var(--lime);-webkit-text-stroke:15rem #031437;paint-order:stroke fill;letter-spacing:-6rem;text-shadow:0 10rem #031437;rotate:-12deg;z-index:5;animation:vsPop .4s .25s var(--ease) both}
+.introtitle{position:absolute;left:50%;translate:-50%;bottom:6.5%;display:flex;flex-direction:column;align-items:center;gap:10rem;font:italic 800 52rem/1 Game;letter-spacing:1rem;text-transform:uppercase;white-space:nowrap;text-shadow:1rem 4rem #041636}
+.introtitle span{display:flex;align-items:center;gap:8rem}
+.introtitle span .ico{color:var(--lime);font-size:.76em}
+.introtitle b{font-size:24rem;color:var(--cyan);letter-spacing:1.6rem}
+.skipIntro{position:absolute;bottom:var(--bottom);right:var(--right);background:#031533cc}
+@keyframes versus{from{opacity:.27;transform:translateX(-88%)}}
+@keyframes away{from{opacity:.27;transform:translateX(88%)}}
+@keyframes vsPop{from{opacity:0;transform:scale(2.22) rotate(17deg)}}

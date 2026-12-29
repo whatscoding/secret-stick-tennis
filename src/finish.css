@@ -1,0 +1,64 @@
+/* Match setup. Size the three controls from the width of the picker,
+   so an iPad in a split view gets the same breathing room as a phone. */
+.configure.three-choices{display:grid;grid-template-columns:1.32fr .91fr .92fr;container-type:inline-size}
+.three-choices .config{padding-right:1.4cqw;gap:1.5cqw}
+.three-choices .config small{font-size:1.91cqw;letter-spacing:.13cqw}
+.three-choices .config b{font-size:3.05cqw}
+.three-choices .config .ico:last-child{margin-right:0;font-size:2.15cqw}
+.three-choices .config>.ico:first-child{margin:0 0 0 1.85cqw;font-size:3.72cqw}
+.three-choices .formatBtn{padding-left:2.25cqw}
+.three-choices .formatBtn small{color:var(--cyan)}
+@container (max-width:465px){
+ .three-choices .config small{font-size:max(8px,2.37cqw);letter-spacing:.05cqw}
+ .three-choices .config b{font-size:max(11px,3.67cqw)}
+ .three-choices .config .ico{display:none}
+ .three-choices .config .thumbCourt{width:24%}
+ .three-choices .config.optionsBtn{padding-left:2.25cqw}
+}
+@container (max-width:358px){
+ .three-choices .config .thumbCourt{display:none}
+ .three-choices .config.courtbtn{padding-left:2.25cqw}
+}
+.box .format .segments{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.box .format .segments button{grid-column:span 3;font-size:max(13px,18rem);padding-inline:2px;letter-spacing:.05rem}
+.box .format .segments button:nth-child(n+5){grid-column:span 4}
+.box.scoring-box{width:max(766rem,620px)}
+.score-choice{display:grid;grid-template-columns:1fr 1fr;gap:max(7px,10rem)}
+.score-choice button,.bench-seats button,.bench-list button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:max(6px,8rem);text-align:left;min-width:0;border:1px solid #4e739f;background:linear-gradient(130deg,#1a457d,#102b50);border-radius:max(5px,6rem);padding:max(11px,15rem)}
+.rotation-rule{font:600 max(16px,21rem)/1.28 Body;color:var(--cyan);text-wrap:pretty}
+.box .format .segments button:nth-child(n){grid-column:span 4}
+.matchTypes button:last-child{flex-grow:1.35}
+.score-choice button b{display:block;font:italic 800 max(17px,25rem)/1 Game;text-transform:uppercase;letter-spacing:.4rem}
+.score-choice button small{display:block;color:#c8def6;font:600 max(12px,16rem)/1.3 Body;letter-spacing:0;text-transform:none;margin-top:5px}
+.score-choice button .ico{font-size:max(14px,20rem);flex:none;color:var(--steel)}
+.score-choice button:hover,.bench-seats button:hover,.bench-list button:hover{background:#1356ad;border-color:var(--cyan)}
+.score-choice button.active,.bench-seats button.on,.bench-list button.on{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime);background:linear-gradient(120deg,#0e4c74,#0e3962)}
+.score-choice button.active b,.score-choice button.active .ico,.bench-seats button.on,.bench-list button.on{color:var(--lime)}
+.rotation-form{margin-top:max(10px,16rem)}
+.rotation-form>div:first-child{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:max(14px,19rem)}
+.rotation-form .segments{min-width:48%}
+.rotation-form p{font-size:max(12px,15rem);margin:max(8px,12rem) 0}
+.bench-seats,.bench-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(5px,6rem)}
+.bench-seats button,.bench-list button{overflow:hidden;font-size:max(12px,16rem);padding:3px;justify-content:flex-start;gap:7px}
+.bench-seats .portrait,.bench-list .portrait{width:max(35px,42rem);border-radius:3px}
+.bench-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bench-list button{gap:5px}
+@media(max-width:562px){
+ .score-choice button{padding:10px}
+ .score-choice button .ico{position:absolute;right:9px;top:11px}
+ .score-choice button:not(.active) .ico{display:none}
+ .score-choice button b{padding-right:10px}
+ .bench-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .box .format .segments button{font-size:clamp(11px,3.4vw,15px);white-space:normal}
+}
+@media(max-width:365px){
+ .score-choice button.active .ico{display:none}
+ .score-choice button b{padding-right:0}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .box.scoring-box{width:95vw}
+ .score-choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .score-choice button{padding:8px 10px}
+ .score-choice button small{font-size:11.5px}
+ .score-choice button .ico{display:none}
+}

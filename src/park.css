@@ -1,0 +1,46 @@
+#panel:has(.parkTour){padding:0;background:none;backdrop-filter:none}
+#app:has(.parkTour) #screen{visibility:hidden}
+.parkTour{height:100%;width:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#08163594 0,transparent 29% 65%,#08163597 100%);--margin:max(14px,29rem);padding:calc(var(--margin) + var(--st)) calc(var(--margin) + var(--sr)) calc(var(--margin) + var(--sb)) calc(var(--margin) + var(--sl));color:white}
+.parkTour header,.parkMenu,.parkStation,.airLink,.stationFiles>div{display:flex;align-items:center;gap:12rem}
+.parkTour header{justify-content:space-between;align-items:start;text-shadow:0 3rem 9rem #071535}
+.parkTour header small,.airSong small{font:italic 800 max(11px,15rem)/1.1 Game;letter-spacing:1.4rem;color:var(--lime);text-transform:uppercase}
+.parkTour h2{font-size:min(7.2vw,60rem);margin-top:7rem}
+ .parkTour .round:not(:hover,:focus-visible),.radio .round:not(:hover,:focus-visible){background:#071d40df;flex-shrink:0}
+.parkMenu{justify-content:space-between}
+.parkMenu .segments{width:min(480rem,54%);background:#061737ea}
+.parkStation{background:#051936ea;border-radius:13rem;padding:10rem 13rem;min-width:0;border:1px solid #96d0fa54}
+.airLink{min-width:0;text-align:left;flex:1;padding:0 6rem}
+.airLink>.ico{font-size:28rem;color:var(--cyan)}
+.airSong{display:flex;flex-direction:column;min-width:0;gap:6rem;flex:1}
+.airSong small{font-size:max(10px,14rem);white-space:nowrap}
+.airSong strong{font:800 max(15px,23rem)/1.2 Game,sans-serif;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:white}
+.parkMenu .parkStation{width:min(360rem,40%)}
+.stationCard .parkStation{text-align:center;border:0;padding:12rem;background:none}
+.stationCard .airSong strong{font-size:max(21px,31rem)}
+.stationCard{background:linear-gradient(108deg,#0a2c5d,#07516b);border-radius:15rem;padding:16rem 8rem;text-align:center}
+.radio .stationCard p{color:#fff;padding:8rem 12rem 0;font-size:max(13px,20rem)}
+.stationFiles{padding-top:18rem}
+.stationFiles h3{font-size:max(18px,26rem)}
+.stationFiles p{padding:8rem 0 16rem}
+@media(max-aspect-ratio:1/1){
+ .parkMenu{flex-direction:column-reverse;align-items:stretch}
+ .parkMenu .parkStation,.parkMenu .segments{width:100%}
+ .parkTour h2{font-size:clamp(24px,8vw,42px)}
+ .parkMenu .segments button{min-height:41px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .parkMenu .parkStation{padding:5px 9px}
+ .parkMenu .segments{width:54%}
+ .parkMenu .segments button{min-height:36px}
+ .parkTour header h2{font-size:27px}
+}
+
+/* The bench is a paused camera, with portraits in roster order. */
+.benchTour{background:linear-gradient(#041536bd,transparent 26% 73%,#041536b0)}
+.benchTour h2{font-size:clamp(24px,min(8vw,8.6vh),62px)}
+.watchRow{display:flex;justify-content:center;align-self:center;align-items:center;gap:clamp(3px,.58vw,10px);max-width:100%;padding:6px 8px;border-radius:12px;background:#061833de;box-shadow:0 3px 18px #050d2447}
+.watchRow button{border:2px solid #95c6f070;border-radius:5px;text-transform:uppercase;font:italic 800 clamp(12px,1.73vw,20px)/1 Game;color:white;height:auto;aspect-ratio:1;max-width:min(70px,10vh);width:7.8vw;min-width:0;overflow:hidden;flex-shrink:1;background:#123769;display:grid;place-items:center}
+.watchRow button[aria-pressed=true]{border-color:var(--lime);color:#071937;background:var(--lime);box-shadow:0 0 0 1px var(--lime)}
+.watchRow .portrait{width:100%;height:100%;display:block}
+.watchRow button:is(:hover,:focus-visible){border-color:white}
+@media(max-width:530px){.watchRow{flex-wrap:wrap;max-width:291px;gap:6px}.watchRow button{width:clamp(40px,12vw,48px);flex-shrink:0}}

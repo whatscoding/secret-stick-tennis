@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#081837">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Secret Stick Tennis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23081638'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23dbff28'/%3E%3Cpath d='M8 30q20 1 24 26M32 8q3 24 24 26' fill='none' stroke='%23081638' stroke-width='4'/%3E%3C/svg%3E">
+<style>/*CSS*/</style>
+</head>
+<body class="boot">
+<div id="app">
+<div id="field" hidden><canvas id="court" aria-label="Tennis match"></canvas><canvas id="fx" aria-hidden="true"></canvas></div>
+<main id="screen"></main>
+<div id="panel" hidden></div>
+<div id="toast" role="status"></div>
+<div id="curtain" aria-hidden="true"></div>
+</div>
+<div id="opening">
+ <svg class="entry-lines" viewBox="0 0 1400 740" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M425 462H975L1292 734H108ZM497 462L263 734M903 462L1137 734M454 511H946M357 624H1043M700 511V624"/>
+  <path d="M290 491Q700 508 1110 491M290 484V556M1110 484V556M290 556H1110M700 500V556" class="entry-net"/>
+ </svg>
+ <section class="entry-mid">
+  <img src="/*MARK*/" alt="Secret Stick Tennis" fetchpriority="high">
+  <div class="entry-card">
+   <div class="entry-caption"><span id="entry-label" role="status">Loading game</span><b id="entry-count"></b></div>
+   <div id="entry-progress" role="progressbar" aria-label="Game loading" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+   <p id="entry-help" hidden></p>
+   <button id="entry-retry" hidden>Try again</button>
+  </div>
+  <noscript>Open this game in a browser with JavaScript enabled.</noscript>
+ </section>
+</div>
+<script id="sst-assets">/*LIBRARY*/</script>
+<script id="sst-engine">/*APP*/</script>
+</body>
+</html>

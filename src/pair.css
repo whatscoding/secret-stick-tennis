@@ -1,0 +1,16 @@
+.pair-sheet{width:min(504px,94vw)}
+.pair-sheet .box-head h2{display:flex;gap:.4em;align-items:center}
+.pair-sheet .box-head h2 small{white-space:nowrap;text-shadow:none;vertical-align:middle;font:italic 800 .48em Game,sans-serif;background:var(--lime);padding:.12em .55em;color:#061935}
+.pair-slot{display:grid;justify-items:center;text-align:center;gap:clamp(10px,1.6vh,21px);padding:6px 4px}
+.pair-slot p{margin:0;color:#c3d5ef;font:600 clamp(14px,1.9vh,18px)/1.35 Body,sans-serif;max-width:32ch}
+.pair-slot h3{font-size:clamp(26px,4.1vh,40px);margin:0;color:white}
+.pair-qr{background:white;width:clamp(161px,min(36vh,59vw),260px);padding:0;border-radius:7px;overflow:hidden;line-height:0}
+.pair-qr svg{width:100%;height:auto;shape-rendering:crispEdges}
+.pair-pin{font:italic 800 clamp(55px,10vh,88px) Game,sans-serif;letter-spacing:.13em;color:var(--lime)}
+.pair-controls,.pair-badge{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pair-controls .mini,.form .mini[data-do=pair],.pairBtn{font-size:clamp(16px,18rem,24px)}
+.pair-controls .pair-ok,.pair-controls .pair-ok .ico{color:#07182c;background:var(--lime)}
+.pair-badge,.toolbar .pairBtn.paired,.toolbar .pairBtn.paired .ico{color:var(--lime)}
+.pair-badge{font-size:56px}
+.toolbar .pairBtn{background:#071936f5;border-color:#b0dffc95;box-shadow:0 3px 7px #0019473d;border-radius:999px;padding:.5em .88em}
+@media(max-width:840px),(max-height:490px){.home .toolbar .pairBtn{display:none}}

@@ -1,0 +1,243 @@
+
+.touch{display:none;pointer-events:none;position:absolute;inset:0;--stick:clamp(96px,17.3dvh,154px);--pad-size:clamp(45px,7.5dvh,70px);--tint:#031633a9;--offset:max(2.8dvh,10px);--inset:calc(var(--offset) + var(--sb)*.45)}
+.mobile-controls .touch{display:block}
+.joystick,.keypad{position:absolute;font-size:var(--pad-size)}
+.joystick{width:var(--stick);aspect-ratio:1;border:2px solid #ffffffb0;background:radial-gradient(circle,#081a3766 42%,#04132a99);box-shadow:inset 0 0 .35em #10274650,0 .08em .28em #0820444f;border-radius:50%;bottom:calc(var(--inset) + .27em);left:var(--left);display:grid;place-items:center;opacity:.84}
+.joystick:before,.joystick:after{content:"";display:block;position:absolute;width:83%;height:1.5px;background:linear-gradient(90deg,white 0 8%,transparent 8% 92%,white 92%)}
+.joystick:after{rotate:90deg}
+#thumb{position:absolute;display:block;width:42%;aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 35% 25%,#f9feffbb,#8fb8e7ab);box-shadow:inset 0 0 0 2px #e9faffb3,0 .06em .1em #04132a88}
+.joystick.held{opacity:1}
+.keypad{bottom:var(--inset);right:var(--right);width:4em;height:3.31em;pointer-events:none}
+.pad{border-radius:50%;position:absolute;width:1em;height:1em;font-size:inherit;background:var(--tint);border:1.5px solid #f0faffbf;color:#fff;box-shadow:0 2px 6px #01112955,inset 0 -3px 0 #0b19363d;transition:scale .09s,opacity .12s;letter-spacing:.02em}
+.pad:not(.super,.dash){font-size:calc(var(--pad-size)*.325);width:3.05em;height:3.05em}
+.pad.flat{right:0;bottom:8%;font-size:calc(var(--pad-size)*.411);background:#e3ff3bf0;color:var(--navy);border-color:white;border-width:2px}
+.pad.top{bottom:46%;right:2%;background:#d74627d4}
+.pad.slice{bottom:3%;right:34%;background:#0b62cadf}
+.pad.drop,.pad.lob{font-size:calc(var(--pad-size)*.287);background:#051933cc}
+.pad.lob{right:30%;bottom:61%}
+.pad.drop{right:48%;bottom:34%}
+.pad.super{right:70%;bottom:4%;color:#d3e8ffb5;border-color:#a1c3e393}
+.pad.super .ico{font-size:.55em}
+.ready .pad.super{background:var(--lime);color:#041637;border-color:white;box-shadow:0 0 16px var(--lime)}
+.nofocus .pad.super{display:none}
+.pad.dash{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;bottom:66%;right:56%;font-size:calc(var(--pad-size)*.94)}
+.pad.dash .ico{font-size:.4em}
+.pad.dash small{color:#fff;font-size:.202em;letter-spacing:0}
+.pad.held{scale:.86;background:white;color:var(--navy);border-color:var(--cyan)}
+.pad.held small{color:inherit}
+.blocked{opacity:0;transition:opacity .16s}
+.blocked [data-pad]{pointer-events:none}
+@media(orientation:landscape){
+ .mobile-controls .focus-block{bottom:auto;top:calc(var(--top) + var(--unit)*7.8)}
+ .mobile-controls .focus{font-size:.85em}
+ .mobile-controls .readout{bottom:auto;top:calc(var(--top) + max(43px,60rem));font-size:calc(.88*var(--unit))}
+ .mobile-controls .feedback{top:calc(var(--top) + max(104px,145rem))}
+ .mobile-controls .touch{--pad-size:clamp(38px,min(5.45vw,11.3dvh),68px);--stick:clamp(91px,min(14vw,28dvh),165px)}
+}
+@media(max-aspect-ratio:3/2){
+ .hud{--top:calc(18rem + var(--st));--left:calc(18rem + var(--sl));--right:calc(18rem + var(--sr));--bottom:calc(20rem + var(--sb))}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .hud{--top:calc(9px + var(--st));--bottom:calc(9px + var(--sb)*.64);--left:calc(10px + var(--sl));--right:calc(10px + var(--sr));--unit:clamp(10px,2.71dvh,13px)}
+ .tip{font-size:clamp(12px,3.53dvh,17px)}
+ .doubles .team-name b{font-size:1.09em}
+ .doubles .team-pics{display:none}
+ .doubles .team-name{padding-left:.63em}
+ .focus small{font-size:.82em}
+ .focus .bolt{font-size:1.73em}
+ .focus-row{font-size:1.2em}
+ .speed small{font-size:.96em}
+ .scoretag{font-size:.95em}
+ .mobile-controls .focus{font-size:1em}
+ .mobile-controls .focus-block{top:calc(var(--top) + var(--unit)*8.42)}
+ .mobile-controls .readout{font-size:var(--unit);top:calc(var(--top) + 41px)}
+ .mobile-controls .feedback{top:calc(var(--top) + 100px);font-size:21px}
+ .pt-actions .mini{min-height:30px}
+ .pointcard{font-size:12px}
+ .pt-text{min-width:20em}
+ .introtitle{font-size:27px;bottom:4%}
+ .introtitle b{font-size:14px}
+ .intro-player .hero{top:-11%}
+ .vs-players{inset:6% 0 20%}
+ .skipIntro{min-height:29px}
+}
+@media(max-aspect-ratio:1/1){
+ .hud{--unit:clamp(11.8px,14rem,19px);--top:calc(14rem + var(--st));--left:calc(13rem + var(--sl));--right:calc(13rem + var(--sr));--bottom:calc(18rem + var(--sb))}
+ .doubles .team-pics .portrait+.portrait{display:none}
+ .doubles .team-name b{font-size:.997em}
+ .scoreline strong{font-size:1.43em}
+ .play-actions .round{width:39rem;height:39rem;font-size:19rem}
+ #rally{font-size:14rem;padding:8rem 9rem}
+ .play-actions{gap:9rem}
+ .mobile-controls .focus-block{bottom:auto;right:var(--right);left:auto;top:calc(var(--top) + 49rem);align-items:flex-end;font-size:calc(.88*var(--unit))}
+ .mobile-controls .focus{min-width:10.8em;font-size:1.02em;padding:.44em 1.1em .46em .38em}
+ .focus .bolt{font-size:1.61em}
+ .focus small{font-size:.766em}
+ .mobile-controls .readout,.readout{right:var(--right);bottom:auto;top:calc(var(--top) + 121rem);font-size:11rem}
+ .mobile-controls .speed,.speed{padding:.44em .69em .54em 1.4em}
+ .speed strong{font-size:1.7em}
+ .speed small{font-size:.89em}
+ .feedback,.mobile-controls .feedback{left:50%;right:auto;top:calc(var(--top) + 127rem);translate:-50%;white-space:nowrap;transform-origin:center;font-size:28rem}
+ .pointcard{font-size:14rem}
+ .pt-text{min-width:19em;padding:.78em 1em .95em}
+ .pt-text h2{font-size:3.18em}
+ .pt-actions .mini{font-size:19rem}
+ .tip{font-size:17rem;padding:.48em 1em .54em;text-align:center;line-height:1.11;justify-content:center;white-space:normal}
+ .tip kbd{font-size:.71em}
+ #prompt{width:max-content;max-width:92vw}
+ .mobile-controls #prompt{bottom:auto;top:74.65%;width:max-content}
+ .touch{--pad-size:min(13.3vw,6.32dvh);--stick:min(30.2vw,14.2dvh);--offset:1.1dvh}
+ .joystick{bottom:calc(var(--inset) + .41em)}
+ .keypad{right:2.8vw}
+ .cutin{height:36%}
+ .manga .hero{width:83%;top:0;translate:0 -4%;mask-image:linear-gradient(89deg,black 57%,transparent)}
+ .slashTitle{right:12%;top:71%}
+ .slashTitle small{font-size:25rem}
+ .slashTitle h1{font-size:12vw;-webkit-text-stroke-width:6rem}
+ .vs-players{inset:5% 0 21%;flex-direction:column}
+ .intro-player,.intro-player:last-child{width:100%;height:51%;clip-path:polygon(0 0,100% 0,100% 87%,0 100%);margin:0;border:0}
+ .intro-player:last-child{clip-path:polygon(0 13%,100% 0,100% 100%,0 100%);margin-top:-7%}
+ .vs-players>strong{font-size:100rem;-webkit-text-stroke-width:10rem}
+ .intro-player .hero{width:88%;left:auto;right:0;top:-8%;mask-image:linear-gradient(90deg,transparent,black 36%)}
+ .intro-player:last-child .hero{left:0;right:auto;mask-image:linear-gradient(-90deg,transparent,black 36%)}
+ .who{left:7%;bottom:15%}
+ .intro-player:last-child .who{right:7%;bottom:10%}
+ .who h2{font-size:54rem}
+ .who small,.who b{font-size:19rem}
+ .introtitle{bottom:12%;font-size:31rem}
+ .introtitle b{font-size:19rem}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .scorebug{font-size:11.3px}
+ .mobile-controls .readout{top:calc(var(--top) + 112rem)}
+ .mobile-controls .focus-block{top:calc(var(--top) + 46rem)}
+ .mobile-controls .tip{font-size:16rem}
+}
+
+
+/* Leave room past the outer edge of Flat for an aimed shot. */
+.mobile-controls .touch{--pad-size:clamp(43px,min(6.24vw,12.45dvh),72px);--stick:clamp(102px,min(14.6vw,29.8dvh),170px)}
+.touch .keypad{right:calc(var(--right) + .37em);bottom:calc(var(--inset) + .18em);width:3.81em;height:3.28em}
+.touch .pad{transition:background .08s,box-shadow .06s,opacity .18s;box-shadow:inset 0 2px 0 #ffffff35,inset 0 -3px 0 #04143142,0 2px 8px #04152c40}
+.touch .pad.flat{right:3%;bottom:5%;font-size:calc(var(--pad-size)*.47)}
+.touch .pad.top{right:4%;bottom:52%;font-size:calc(var(--pad-size)*.36)}
+.touch .pad.slice{right:43%;bottom:3%;font-size:calc(var(--pad-size)*.36)}
+.touch .pad.lob,.touch .pad.drop{font-size:calc(var(--pad-size)*.30)}
+.touch .pad.lob{right:33%;bottom:70%}
+.touch .pad.drop{right:50%;bottom:39%}
+.touch .pad.super{right:75%;bottom:9%}
+.dash-zone{position:absolute;bottom:calc(var(--inset) + .14em);left:calc(var(--left) + var(--stick) + .2em);font-size:var(--pad-size);width:1.02em;height:1.02em}
+.touch .pad.dash{font-size:inherit;inset:0;background:#052347ca}
+.touch .pad.dash small{font-size:.235em;line-height:1}
+.touch .pad.dash .ico{font-size:.445em}
+.touch .pad.held{scale:.97;color:#031632;background:#ffffff;box-shadow:0 0 0 3px var(--cyan),0 0 13px #00faff82}
+.touch .pad.aiming{box-shadow:0 0 0 3px var(--lime),0 0 14px #b7ff1590}
+.cooldown .dash-zone,.serving .dash-zone,.serving .pad:is(.super,.drop,.lob){opacity:.42}
+@media(max-aspect-ratio:1/1){
+ .mobile-controls .touch{--pad-size:min(13.4vw,6.33dvh);--stick:min(27.6vw,14dvh);--inset:max(1.4dvh,calc(var(--sb)*.66))}
+ .touch .keypad{right:1.95vw;bottom:calc(var(--inset) + .09em);width:3.79em}
+ .touch .joystick{left:4vw;bottom:calc(var(--inset) + .08em)}
+ .dash-zone{left:6vw;bottom:calc(var(--inset) + var(--stick) + .23em)}
+ .touch .pad.flat{right:5%}
+ .touch .pad.top{right:7%}
+ .touch .pad.lob{right:36%}
+ .touch .pad.drop{right:52%}
+ .touch .pad.slice{right:45%}
+ .touch .pad.super{right:76%}
+ .mobile-controls #prompt{top:min(74dvh,calc(100% - var(--sb) - min(49vw,23.5dvh) - 22px))}
+}
+
+
+@media(max-aspect-ratio:1/1){
+ .mobile-controls .touch{--pad-size:clamp(40px,min(13.4vw,6.33dvh),75px)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:635px){
+ .mobile-controls #prompt{top:calc(100% - max(148px,25dvh) - var(--sb)*.66)}
+ .touch .keypad{right:1vw}
+ .touch .pad.lob,.touch .pad.drop{font-size:calc(var(--pad-size)*.3)}
+}
+
+.touch .keypad,.touch .dash-zone,.touch .joystick{transition:opacity .14s}
+.touch.see-left .joystick,.touch.see-left .dash-zone,.touch.see-right .keypad{opacity:.35;transition-duration:.04s}
+@media(max-width:340px) and (orientation:portrait){
+ .mobile-controls #prompt{top:calc(100% - 154px - var(--sb)*.66)}
+ .mobile-controls .tip{font-size:12rem}
+}
+
+/* Anchor the first-person far-court map clear of the speed and stamina
+   readouts. Reserve space even between contacts to avoid a moving map. */
+#inset-slot{position:absolute;right:var(--right);top:calc(var(--top) + max(55px,64rem));width:0;height:0}
+@media(orientation:landscape){
+ .mobile-controls #inset-slot{top:calc(var(--top) + max(109px,60rem + 5.9*var(--unit)))}
+}
+@media(max-aspect-ratio:1/1){
+ #inset-slot,.mobile-controls #inset-slot{right:auto;left:var(--left);top:calc(var(--top) + 9*var(--unit))}
+ .training #inset-slot,.mobile-controls .training #inset-slot{top:calc(var(--top) + 6.4*var(--unit))}
+}
+
+/* The full playing surface takes a swipe. Keep the footwork controls free. */
+.swipe-controls .touch .keypad{display:none}
+.mobile-controls #screen:has(>.hud),.mobile-controls #court,.mobile-controls #field{-webkit-touch-callout:none;touch-action:none}
+@media(orientation:portrait){
+ .swipe-controls .touch .dash-zone{bottom:calc(var(--inset) + .18em);left:auto;right:5vw}
+ .swipe-controls .touch .joystick{opacity:.62}
+ .swipe-controls .touch .joystick.held{opacity:1}
+}
+
+
+/* A faint mark suggests the movement area. The first touch defines zero.
+   Captured fingers remain independent even when their paths cross. */
+#touch .joystick{pointer-events:none;opacity:.18;transition:opacity .15s ease-out}
+#touch .joystick.held{opacity:.92;transition-duration:.055s;border-color:#d5f9ffb9}
+#touch .joystick.held #thumb{box-shadow:inset 0 0 0 2px #f2fcffcb,0 0 .35em #34dfff52,0 .05em .18em #04132a88}
+#touch.see-left .joystick.held{opacity:.57}
+#touch .joystick.fading,#touch.blocked .joystick{opacity:0}
+#touch .joystick:not(.held) #thumb{transition:transform .09s ease-out}
+@media(prefers-reduced-motion:reduce){#touch .joystick,#touch .joystick:not(.held) #thumb{transition:none}}
+
+/* The five contact marks share the stamina strip. Enlarge the touch
+   target on Ready without shifting the court map or the player's feet. */
+.shot-bank{position:relative;display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5em;margin-top:.2em;font:inherit;color:var(--icy);background:transparent;padding:0 .16em 0 0;border:0}
+.hud .shot-bank:disabled{pointer-events:none;opacity:1}
+.bank-icons{display:flex;flex:1;gap:.12em;transform:skew(-13deg)}
+.bank-icons i{height:max(4px,.31em);flex:1;background:#456086}
+.bank-icons i.lit{background:#76e8ff}
+.shot-bank b{font:italic 800 max(10px,.72em)/1.08 Game,sans-serif;text-transform:uppercase;letter-spacing:.045em}
+.shot-bank.ready{color:var(--lime);cursor:pointer}
+.shot-bank.ready b{font-size:max(12px,.82em)}
+.shot-bank.ready .lit,.team-meter i.full-star{background:var(--lime);box-shadow:0 0 .42em #dbff4b85}
+.shot-bank.ready[aria-pressed=true]{color:#85faff}
+.shot-bank.ready[aria-pressed=true] .lit{background:#7bfaff}
+.shot-bank.ready:before{content:'';position:absolute;inset:-2.5em 0 -.48em -.38em;min-height:44px}
+#hudBase.impact>:not(.play-actions,#voiceQuick,#live-hold){visibility:hidden;pointer-events:none}
+#hudBase.impact .play-actions>:not([data-do=pause],[data-do=netMic],[data-do=mute]){visibility:hidden}
+#hudBase.impact #touch *{pointer-events:none}
+@media(max-aspect-ratio:1/1){
+ .mobile-controls #hudBase:has(.shot-bank) .readout{top:calc(var(--top) + max(119px,141rem))}
+ .mobile-controls #hudBase:has(.shot-bank) .focus{min-width:10.8em}
+}
+
+/* A charged shot stays banked until the player taps the moving meter or
+   presses the highlighted key. Only the light travels, never the target. */
+.shot-bank.ready{isolation:isolate;min-height:1.28em;margin-top:.24em;position:relative;color:white;padding:0 .31em 0 0;background:linear-gradient(99deg,#08173383,var(--burst) 165%);border:1px solid var(--flare);border-radius:3px}
+.shot-bank.ready:after{content:'';pointer-events:none;position:absolute;inset:0;border-radius:2px;background:linear-gradient(105deg,transparent 30%,#fff7 45%,transparent 52%) 145% 0/340% 100% no-repeat;z-index:-1}
+.shot-bank.ready:before{inset:-1.38em -.5em -.55em;min-height:44px}
+.shot-bank.ready .bank-icons{padding-left:.18em;gap:.155em}
+.shot-bank.ready i.lit{background:var(--flare);box-shadow:0 0 .38em var(--burst);height:.57em}
+.shot-bank.ready b{color:white;text-shadow:0 1px 2px #041122;white-space:nowrap}
+.shot-bank.ready[aria-pressed=true]{border-color:white;color:#fff;background:linear-gradient(105deg,var(--burst),#091733 113%)}
+.shot-bank.ready[aria-pressed=true] i.lit{background:#fff}
+.focus:has(.shot-bank.ready){border-color:var(--flare,var(--lime));background:#061530ef;color:white}
+.focus:has(.shot-bank.ready) .focus-row{gap:.37em}
+.focus:has(.shot-bank.ready) .focus-row span{white-space:nowrap}
+.focus:has(.shot-bank.ready) .focus-row b,.focus:has(.shot-bank.ready) small{color:white}
+.shot-bank.ready i:nth-child(2){--i:1}.shot-bank.ready i:nth-child(3){--i:2}.shot-bank.ready i:nth-child(4){--i:3}.shot-bank.ready i:nth-child(5){--i:4}
+@keyframes bankSpark{0%,65%,100%{transform:scaleY(.86);filter:none}77%{transform:scaleY(1.54);filter:brightness(1.64)}}
+@keyframes bankSweep{0%{background-position:145% 0}43%,100%{background-position:-45% 0}}
+@keyframes bankWake{0%{box-shadow:0 0 0 .01em var(--flare)}100%{box-shadow:0 0 .23em .96em transparent}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.calm) .shot-bank.ready{animation:bankWake .69s ease-out}
+ body:not(.calm) .shot-bank.ready:after{animation:bankSweep 1.82s ease-in-out infinite}
+ body:not(.calm) .shot-bank.ready .lit{animation:bankSpark 1.32s calc(var(--i,0)*.097s) ease-in-out infinite}
+ body:not(.calm) .shot-bank.ready[aria-pressed=true] .lit{animation-duration:.83s}
+}

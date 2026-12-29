@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071632">
+<meta name="robots" content="noindex,noarchive">
+<title>Phone racket · Secret Stick Tennis</title>
+<link rel="icon" href="/icon.png">
+<style>
+@font-face{font-family:Game;font-style:italic;font-weight:800;src:url('/*GAME*/') format('woff2')}
+@font-face{font-family:Body;font-weight:600;src:url('/*BODY*/') format('woff2')}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{--lime:#e4ff2a;--blue:#66e6ff;--edge:#57719b;--ink:#05142d;color-scheme:dark}
+body{margin:0;color:#f5fbff;font:600 16px/1.3 Body,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{background:#071632 radial-gradient(ellipse at 80% 5%,#143c71,transparent 60%)}
+main{max-width:620px;margin:auto;height:100vh;height:100dvh;min-height:454px;display:flex;flex-direction:column;gap:12px;padding:max(16px,env(safe-area-inset-top)) 17px max(16px,env(safe-area-inset-bottom))}
+b,h1,h2,strong,button,label{margin:0;font:italic 800 22px/1.05 Game,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+header,footer,.split,nav,.actions{display:flex;gap:9px;align-items:center;justify-content:space-between}
+header img{width:min(44vw,162px);height:54px;object-fit:contain;object-position:left}
+header label{font-size:15px;letter-spacing:.07em;color:#d9eaff}
+#connected{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8fa3c1;margin-right:7px}
+#connected.live{background:var(--lime);box-shadow:0 0 13px #d8ff46b0}
+button{border-radius:8px;border:1px solid #43638f;background:#0b244b;color:white;padding:.63em .64em;line-height:1.1;font-size:clamp(16px,5vw,21px);min-height:46px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.on,.cta{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+.cta{width:100%;padding:.79em}
+button:disabled{opacity:.54;cursor:default}
+p{margin:0;color:#c5daf4}
+#intro{flex:1;display:flex;gap:20px;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:0 5% 12%}
+h1{font-size:clamp(38px,12vw,64px)}
+#code{color:var(--lime);font-size:76px;letter-spacing:.13em;padding-left:.13em}
+#intro p{max-width:29ch;font-size:17px}
+#play{display:flex;flex:1;flex-direction:column;gap:12px;min-height:0}
+nav{background:#030c208f;border:1px solid #395882;border-radius:10px;padding:4px;gap:5px}
+nav button{flex:1;background:transparent;color:#bbd5f9;border:none;min-height:40px;padding:8px 4px}
+#motionTools button,footer button{font-size:16px;background:none;border:0;padding:0 7px;color:var(--blue);min-height:36px}
+#status{font-size:clamp(27px,7.4vw,42px)}
+#bank{display:flex;gap:4px;transform:skewX(-12deg);width:27%;margin-right:4px}
+#bank i{height:14px;flex:1;background:#345681}
+#bank i.hot{background:var(--lime)}
+#pad{position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#2361a1,#0a2953 90%);isolation:isolate;border-radius:17px;border:1.5px solid #6796bd;flex:1;min-height:126px;touch-action:none;-webkit-touch-callout:none;display:grid;place-content:center;text-align:center;padding:16px 18px}
+#pad::before{content:"";position:absolute;inset:6% 8%;border:1px solid #d0ffff35;background:linear-gradient(90deg,transparent 8%,#d0ffff30 8% calc(8% + 1px),transparent calc(8% + 1px) 92%,#d0ffff30 92% calc(92% + 1px),transparent calc(92% + 1px)),linear-gradient(transparent 48%,#d0ffff30 48% calc(48% + 1px),transparent calc(48% + 1px));z-index:-1}
+#pad.ready{border-color:var(--lime);box-shadow:inset 0 0 38px #ceff182a}
+#pad.down{border-color:#b8faff;background:radial-gradient(ellipse at center,#13769d,#102e62 90%)}
+#receipt{display:block;position:absolute;inset:auto 0 10%;text-align:center;color:#acf1ff;font:italic 800 clamp(16px,4.8vw,27px) Game,sans-serif;text-transform:uppercase;pointer-events:none}
+#receipt.hit,#receipt.practice{color:var(--lime)}
+#receipt.wait,#receipt.late{color:#ffe5a3}
+@media(max-height:620px){#receipt{bottom:3%;font-size:16px}}
+#pad strong{color:var(--lime);font-size:clamp(29px,8.6vw,52px);text-shadow:1px 4px 0 #071b3a}
+#pad p{max-width:28ch;margin:8px auto 0;color:#f1f9ff;font-size:clamp(13px,3.75vw,17px);text-shadow:1px 1px 4px var(--ink)}
+#pad>*{pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#guide{font-size:14px;line-height:1.3}
+.actions button{flex:1}
+#leave{color:#e2edff}
+footer small{font-size:13px;color:#96afce}
+@media(max-height:685px){header img{height:36px}#play,main{gap:7px}#motionTools button,footer button{min-height:30px}#guide{font-size:13px}#status{font-size:24px}}
+@media(orientation:landscape) and (max-height:552px){
+ main{max-width:99%;display:grid;grid-template-columns:37% 1fr;grid-template-rows:36px 1fr 30px;column-gap:15px;min-height:292px;padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
+ header{grid-area:1/1}header img{max-width:55%}#intro{grid-area:1/2/4/3;padding:10px;gap:12px}#play{grid-area:2/1/3/2}
+ #pad{position:absolute;left:42%;right:max(16px,env(safe-area-inset-right));top:14px;bottom:14px}
+ footer{grid-area:3/1}#code{font-size:48px}#guide{font-size:12px}nav button,.actions button{min-height:33px;font-size:16px;padding:7px 2px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/*LOGO*/" alt="Secret Stick Tennis"><label><i id="connected"></i><span id="link">Controller</span></label></header>
+<section id="intro"><h1 id="heading">Phone racket</h1><p id="copy">Approve this screen to connect your phone. Motion is optional.</p><strong id="code" hidden></strong><button class="cta" id="pair">Connect phone</button></section>
+<section id="play" hidden>
+<nav aria-label="Control style"><button id="swipe" class="on" aria-pressed="true">Swipe</button><button id="motion" aria-pressed="false">Wrist motion</button></nav>
+<div class="split" id="motionTools" hidden><button id="hand">Right hand</button><button id="center">Recalibrate</button></div>
+<div class="split"><h2 id="status" aria-live="polite">Ready</h2><div id="bank" aria-label="Signature charge"><i></i><i></i><i></i><i></i><i></i></div></div>
+<section id="pad" aria-label="Swing pad"><strong id="action">Try a swing</strong><p id="hint">Practice on this pad while you pick a match on the big screen.</p><canvas></canvas><output id="receipt" aria-live="polite"></output></section>
+<p id="guide">Point the end of your swipe to aim. Longer goes deeper. Brush up for spin or down for slice.</p>
+<div class="actions"><button id="net">Net / Back</button><button id="arm" disabled>Arm · 0/5</button></div>
+</section>
+<footer><small id="latency">One device per link</small><button id="leave" hidden>Disconnect</button></footer>
+</main>
+<script>/*CLIENT*/</script>
+</body>
+</html>

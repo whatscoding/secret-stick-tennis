@@ -1,0 +1,91 @@
+.rvSummary>span{margin-right:auto}
+.rvSummary .mini{font-size:max(15px,20rem);min-height:34px;height:37rem;gap:7rem}
+.rvSummary .mini>span{font-size:inherit;color:inherit}
+.mapBox{width:max(940px,1060rem)}
+.mapTeams,.mapNav,.mapErrors,.legendMap,.legendMap span{display:flex;align-items:center}
+.mapTeams{justify-content:space-between;gap:15rem;margin-bottom:16rem}
+.mapTeams .segments{flex:1;max-width:70%}
+.mapTeams small{font-size:max(14px,17rem);white-space:nowrap}
+.mapBox .segments{padding:4rem}
+.mapBox .segments button{font-size:max(16px,20rem);min-height:max(36px,42rem);padding:6rem}
+.mapBody{display:grid;grid-template-columns:42% minmax(0,1fr);gap:max(17px,27rem)}
+.mapPlot{margin:max(10px,12rem) auto;position:relative;width:100%;aspect-ratio:1.087/1;border-radius:8rem;background:radial-gradient(#196094,#0b2c52);border:1px solid #286091}
+.mapPlot>svg{position:absolute;width:100%;height:100%}
+.mapFar,.mapNet{position:absolute;left:50%;translate:-50%;font:italic 800 max(12px,16rem)/1 Game;text-transform:uppercase;letter-spacing:1rem;color:#a5ceff}
+.mapFar{top:5%}
+.mapNet{bottom:.9%}
+.mapDot{position:absolute;translate:-50% -50%;width:max(21px,28rem);height:max(21px,28rem);border-radius:50%;background:transparent;display:grid;place-items:center;transition:background .15s}
+.mapDot i,.legendMap i{display:block;background:var(--dot);border-radius:50%;width:max(9px,11rem);aspect-ratio:1;box-shadow:0 0 0 1px #02193f99;pointer-events:none}
+.mapDot.winner i,.legendMap .winner i{border-radius:1px;rotate:45deg}
+.mapDot.volleyed i,.legendMap .volleyed i{background:#143153;border:2px solid var(--dot)}
+.mapDot.out i,.legendMap .out i{border-radius:0;clip-path:polygon(0 23%,23% 0,50% 27%,77% 0,100% 23%,73% 50%,100% 77%,77% 100%,50% 73%,23% 100%,0 77%,27% 50%)}
+.mapDot.net i,.legendMap .net i{border-radius:2px;aspect-ratio:1.8}
+.mapDot[aria-pressed=true],.mapDot:hover{outline:2px solid white;outline-offset:-3px;background:#051a39aa;box-shadow:0 0 12px #fff7;z-index:1}
+.mapDot:hover{z-index:2}
+.legendMap{flex-wrap:wrap;gap:5px 12rem;justify-content:center;color:var(--icy);font-size:max(12px,15.5rem)}
+.legendMap span{gap:4px}
+.mapFigures{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#254e83}
+.mapFigures>div{padding:max(10px,13rem);background:#071c41}
+.mapFigures small{font-size:max(11px,14rem);letter-spacing:.046em;line-height:1.13;color:var(--icy)}
+.mapFigures b,.mapNav b,.mapErrors b{display:inline-block;font:italic 800 max(22px,32rem)/1 Game;color:var(--paper);text-transform:uppercase}
+.mapFigures b{margin:6rem 8rem 0 0}
+.mapFigures span{font-size:max(13px,17rem);color:var(--steel)}
+.mapErrors{margin:13rem 0;gap:5px 16rem;flex-wrap:wrap;color:var(--icy);font-size:max(13px,16.4rem)}
+.mapErrors b{color:var(--lime);font-size:1.23em}
+.mapShot,.mapNone{background:linear-gradient(160deg,#123a6c,#0f2e5a);border:1px solid #2d568b;border-radius:10rem;padding:max(13px,19rem)}
+.mapNav{gap:10rem;align-items:center;justify-content:space-between;text-align:center}
+.mapNav b{display:block;margin:5rem 0}
+.mapNav small{font-size:max(11px,14rem);color:var(--icy)}
+.mapNav span{font-size:max(13px,17rem)}
+.mapNav .round{flex:none}
+.mapNav .round:disabled{pointer-events:none;opacity:.33}
+.mapShot .mini{display:flex;margin:auto;min-height:38px}
+.mapShot p,.mapNone{margin:14rem 0;font-size:max(15px,19rem);line-height:1.26}
+.mapBox .rvNote{font-size:max(12px,15rem);margin:16rem 0 0}
+@media(orientation:portrait),(max-width:680px){
+ .mapBox{width:min(90vw,632px)}
+ .mapBox .box-body{padding:14px}
+ .mapTeams{margin-bottom:10px}
+ .mapBox .segments button{font-size:clamp(14px,3.7vw,19px)}
+ .mapBody{grid-template-columns:1fr;gap:12px}
+ .mapPlot{max-width:420px}
+ .mapFigures small{font-size:clamp(10px,2.7vw,14px);letter-spacing:.01em}
+ .mapFigures>div{padding:8px}
+ .mapFigures b{font-size:clamp(20px,5.1vw,28px)}
+ .mapFigures span{font-size:clamp(12px,3vw,16px)}
+ .mapTeams small{font-size:clamp(11px,2.8vw,15px);white-space:normal;max-width:30%;text-align:right}
+ .mapNav b{font-size:24px}
+ .mapShot p{font-size:15px;margin:12px 0}
+ .mapNav .round{width:38px;height:38px}
+ .mapShot .mini{font-size:18px}
+ .mapPlot .mapFar,.mapPlot .mapNet{font-size:clamp(10px,3vw,15px)}
+ .legendMap{font-size:12px;gap:5px 8px}
+ .rvSummary .mini{padding:6px 8px;min-height:31px;height:auto;font-size:14px;gap:4px}
+ .rvSummary{gap:6px}
+}
+@media(orientation:portrait) and (max-width:410px){
+ .rvSummary strong{font-size:clamp(15px,4.25vw,18px)}
+ .rvSummary>span{font-size:11.5px;text-align:left}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .rvSummary{display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:2px 6px}
+ .rvSummary>span{grid-row:2}
+ .rvSummary .mini{grid-row:1/3;grid-column:2;min-height:34px;font-size:13px;padding:4px 8px}
+ .rvSummary .mini span{font-size:inherit}
+ .mapBox .box-body{padding:10px 12px}
+ .mapTeams{margin-bottom:7px}
+ .mapBox .segments button{font-size:15px;min-height:30px}
+ .mapFigures>div{padding:6px}
+ .mapErrors{font-size:12px}
+ .mapNav b{font-size:21px}
+ .mapShot p,.mapNone{font-size:14px}
+ .mapShot{padding:9px}
+}
+
+@media(orientation:portrait),(max-width:680px){
+ .mapDetail{display:flex;flex-direction:column}
+ .mapShot,.mapNone{order:-1;margin:0 0 13px}
+ .mapShot p{font-size:clamp(14px,3.7vw,18px);margin:8px 0}
+ .mapErrors{display:grid;grid-template-columns:1fr 1fr}
+ .mapDot[aria-pressed=true]{pointer-events:none}
+}
