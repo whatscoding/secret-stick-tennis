@@ -17,6 +17,13 @@ try{
  await p.goto(pathToFileURL('qa/test.html').href+'?court=99')
  await p.waitForFunction(()=>window.SST)
  const tap=cmd=>p.locator('button[data-do="'+cmd+'"]:visible').last().click()
+ const checkStorefront=async()=>{
+  // The lettering occupies the middle 58% of the 1280×528 art.
+  // Leave clearance on both sides and keep the crest above it visible.
+  const vista=await p.locator('.market-card .vista').boundingBox()
+  assert(vista&&vista.width/vista.height>=1.54&&vista.width/vista.height<=5.95,
+   'Cropped Milpitas storefront at '+JSON.stringify(p.viewportSize()))
+ }
  const snap=async (name,wide=904)=>{
   const buf=await p.screenshot({type:'png',path:dir+'/'+name+'.png'})
   await sharp(buf).resize({width:wide,withoutEnlargement:true}).jpeg({quality:87}).toFile(dir+'/'+name+'.jpg')
@@ -26,7 +33,8 @@ try{
  await p.mouse.click(2,4)
  const open=await p.evaluate(()=>{const a=SST;a.controlled=true;a.pref.motion=true;a.audio.unlock();return [a.page,a.cfg.stage]})
  assert.deepEqual(open,['picker',4])
- await tap('arena');await snap('picker')
+ assert.equal(await p.locator('.thumbCourt.market-badge path').count(),14)
+ await tap('arena');await checkStorefront();await snap('picker')
  await tap('court-4')
  await p.evaluate(()=>{const a=SST;a.pref.cam=3;a.begin({...a.cfg,mode:'solo',players:[8,3,5,1]});a.action('skipIntro');a.step(.023)})
  await p.waitForFunction(()=>SST.audio.market?.loop?.buffer&&SST.audio.market.announcements)
@@ -90,7 +98,7 @@ try{
   for(const [w,h] of [[390,844],[844,390],[320,568]]){
    await size(w,h)
    await p.evaluate(()=>{const a=SST;a.stop();a.pick('quick')})
-   await tap('arena');await snap('picker'+w)
+   await tap('arena');await checkStorefront();await snap('picker'+w)
    await tap('court-4')
    await p.evaluate(()=>{const a=SST;a.pref.cam=3;a.begin({...a.cfg,mode:'duo',players:[9,2,3,8]});a.action('skipIntro');a.step(.021)})
    await snap('phone'+w)

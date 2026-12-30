@@ -15,12 +15,14 @@ import {reviewPanel} from './review-ui.js'
 import {radar} from './radar.js'
 import {moments} from './moments.js'
 import {icon} from './icons.js'
+import {ranchBadge} from './market-brand.js'
 import {gripLegend,gripNotes} from './grip-view.js'
 import {equipment} from './gear.js'
 import {cues,sliceCues,sources,motionKey,motionRefs} from './movement.js'
 export const clampLabel=(value,min,max)=>Math.max(min,Math.min(value,max))
 const full=()=>document.fullscreenElement||document.webkitFullscreenElement
 const hasFull=()=>document.fullscreenEnabled||document.webkitFullscreenEnabled
+const marketThumb=ranchBadge()
 export const keys=labels=>labels.split(' ').map(x=>`<kbd>${x}</kbd>`).join('')
 export const btn=(cmd,label,cls='',attr='')=>`<button type="button" class="${cls}" data-do="${cmd}" ${attr}>${label}</button>`
 export const round=(cmd,sym,title,cls='')=>btn(cmd,icon(sym),'round '+cls,`title="${title}" aria-label="${title}"`)
@@ -147,7 +149,7 @@ function pickFoot(a){
  const controls=cfg.mode==='versus'?'Local':cpuLabels[cfg.cpu]
  return `<div class="pick-actions">
  <div class="configure ${isCup||practice?'':'three-choices'}">${isCup?`<div class="cup-brief">${icon('cup')}<strong>4 rounds</strong><small>First to 5</small></div>`:
- btn('arena',`<span class="thumbCourt" style="background-image:var(--${v.art})"></span><span><small>Change court</small><b>${v.short}</b></span>${icon('next')}`,'config courtbtn')}
+ btn('arena',`${v.art==='ranch'?marketThumb:`<span class="thumbCourt" style="background-image:var(--${v.art})"></span>`}<span><small>Change court</small><b>${v.short}</b></span>${icon('next')}`,'config courtbtn')}
  ${isCup||practice?'':btn('scoring',`<span>${cfg.format==='team'?'<small>Teams</small><b>'+(2+cfg.reserves.length/2)+' per side</b>':'<small>Scoring</small><b>'+shortFormat[cfg.format]+'</b>'}</span>${icon('next')}`,'config formatBtn')}
  ${btn('options',`${icon('tune')}<span><small>${practice?'Camera & controls':isCup?(a.dual?'Wide':a.pref.cam===3?'First person':'Match')+' · Options':'Options'}</small><b>${isCup||practice?(cfg.auto?'Auto footwork':'Manual feet'):controls}</b></span>${icon('next')}`,'config optionsBtn')}</div>
  ${startControl(a)}

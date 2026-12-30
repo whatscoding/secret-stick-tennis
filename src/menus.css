@@ -80,6 +80,7 @@ small{display:block;font-family:Body;font-style:normal;font-weight:800;font-size
 .config b,.cup-brief strong{font-size:23rem}
 .config:hover,.slot:hover{background:#1755a4;border-color:white}
 .thumbCourt{display:block;width:26%;height:100%;background-size:cover;background-position:50%;flex:none}
+.thumbCourt.market-badge{background:linear-gradient(125deg,#fff5df,#f4d7a4)}
 .config>.ico:first-child{margin:0 3rem 0 18rem;color:var(--cyan);font-size:30rem}
 .start-btn{height:67rem;font-size:34rem;letter-spacing:1rem}
 .pickcopy h2{font-size:40rem;margin:6rem 0 10rem}
@@ -634,13 +635,21 @@ small{display:block;font-family:Body;font-style:normal;font-weight:800;font-size
 .market-card .place{display:flex;justify-content:center;flex-direction:column;background:linear-gradient(115deg,#8e1827,#390f23);color:white}
 .market-card .place small{color:#ffdf97}
 .market-card .place em{color:#ffe6cc}
+/* Keep both ends of the storefront lettering and the top of the crest in view. */
+.market-card:hover .vista{scale:1}
+@media(aspect-ratio < 1/1){
+ .market-card .vista{width:44%;min-height:0;aspect-ratio:1.79}
+ .market-card .place{padding:7rem 9rem}
+ .market-card .place small{font-size:11rem;letter-spacing:.5rem}
+ .market-card>.ico{left:auto;right:5rem;top:5rem;width:23rem;height:23rem;padding:4rem}
+}
 @media(min-aspect-ratio:1/1){
  .venuesbox .venues{gap:clamp(8px,1.52vh,19px)}
  .venuesbox .venue .place{padding:clamp(6px,1vh,14px) max(12px,20rem)}
  .venuesbox .place b{font-size:clamp(18px,3.25vh,32px);margin:.075em 0 .12em}
  .venuesbox .place small,.venuesbox .place em{font-size:clamp(12px,1.87vh,18px)}
  .venuesbox .venue:not(.market-card) .vista{height:clamp(58px,14vh,182px);aspect-ratio:auto}
- .venuesbox .market-card .vista{width:50%;flex:none;aspect-ratio:auto;background-position:50% 56%}
+ .venuesbox .market-card .vista{width:50%;flex:none;aspect-ratio:auto;background-position:50% 49%}
  .venuesbox .market-card .place{padding-left:max(18px,27rem)}
 }
 @media(max-height:490px) and (orientation:landscape){

@@ -55,3 +55,14 @@ export function ranchMark(draw,words=false){
   }
  }
 }
+
+// The match setup thumbnail is sometimes only 33px wide. Use the crest
+// alone there and keep the full illustration for the court picker.
+export function ranchBadge(){
+ let paths=''
+ ranchMark((rings,green)=>{
+  const d=rings.map(ring=>'M'+ring.map(([x,y])=>Math.round(x)+','+Math.round(y)).join(' ')+'Z').join('')
+  paths+='<path fill="'+(green?'#00846e':'#e51b37')+'" fill-rule="evenodd" d="'+d+'"/>'
+ })
+ return '<svg class="thumbCourt market-badge" aria-hidden="true" viewBox="-105 -17 210 210">'+paths+'</svg>'
+}
