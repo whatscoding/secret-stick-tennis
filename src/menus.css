@@ -627,3 +627,26 @@ small{display:block;font-family:Body;font-style:normal;font-weight:800;font-size
  .iq-course{gap:11rem}
  .iq-course .drillTip{font-size:12.7rem}
 }
+
+/* Outdoor pairs and a separate marquee for the indoor court. */
+.venue.market-card{grid-column:1/-1;align-items:stretch;flex-direction:row;border-color:#f09e64}
+.venue.market-card.sel{border-color:var(--lime)}
+.market-card .place{display:flex;justify-content:center;flex-direction:column;background:linear-gradient(115deg,#8e1827,#390f23);color:white}
+.market-card .place small{color:#ffdf97}
+.market-card .place em{color:#ffe6cc}
+@media(min-aspect-ratio:1/1){
+ .venuesbox .venues{gap:clamp(8px,1.52vh,19px)}
+ .venuesbox .venue .place{padding:clamp(6px,1vh,14px) max(12px,20rem)}
+ .venuesbox .place b{font-size:clamp(18px,3.25vh,32px);margin:.075em 0 .12em}
+ .venuesbox .place small,.venuesbox .place em{font-size:clamp(12px,1.87vh,18px)}
+ .venuesbox .venue:not(.market-card) .vista{height:clamp(58px,14vh,182px);aspect-ratio:auto}
+ .venuesbox .market-card .vista{width:50%;flex:none;aspect-ratio:auto;background-position:50% 56%}
+ .venuesbox .market-card .place{padding-left:max(18px,27rem)}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .venuesbox .venue{display:flex;flex-direction:row;align-items:stretch}
+ .venuesbox .venue:not(.market-card) .vista,.venuesbox .market-card .vista{width:31%;height:auto;flex:none;min-height:56px}
+ .venuesbox .market-card .vista{width:48%}
+ .venuesbox .venue>.ico{left:6px;top:6px}
+ .venuesbox .place b{font-size:clamp(16px,2.5vw,20px)}
+}

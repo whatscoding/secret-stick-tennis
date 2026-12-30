@@ -237,3 +237,4 @@ button:not(.speaking)>.vbars i{animation:none}
  .roomBox .box-head h2{font-size:18px}
  .roomBox .room-invites .mini{font-size:13px;padding:6px 8px}
 }
+.roomBox .room-courts button:last-child:nth-child(odd){grid-column:1/-1}

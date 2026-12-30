@@ -135,8 +135,8 @@ export class Friends{
    if(socket!==this.socket)return
    let key=this.room?.key
    try{key=key||sessionStorage.getItem(storage(id))}catch{}
-   if(id)this.send({t:'join',v:protocol,id,key})
-   else this.send({t:'make',v:protocol,players:a.cfg.players,doubles:false,stage:a.cfg.stage,alt:a.cfg.alt,cpu:a.cfg.cpu,guided:a.cfg.guided,signatures:a.cfg.signatures})
+   if(id)this.send({t:'join',v:protocol,id,key,courts:venues.length})
+   else this.send({t:'make',v:protocol,players:a.cfg.players,doubles:false,stage:a.cfg.stage,courts:venues.length,alt:a.cfg.alt,cpu:a.cfg.cpu,guided:a.cfg.guided,signatures:a.cfg.signatures})
    this.heartbeat=setInterval(()=>this.send({t:'ping',n:Math.round(performance.now())}),2400)
   }
   socket.onmessage=event=>{

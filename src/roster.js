@@ -64,7 +64,8 @@ export const venues=[
  {name:'Santa Clara University',short:'Santa Clara',area:'Degheri Tennis Center',time:'High noon',art:'glass',court:'#e54c46',outer:'#9d9e9a',fence:'#42474e',line:'#fffbf0',sun:'#fff7e6',accent:'#cf3239',shadow:[-.69,-.34],banner:'SANTA CLARA'},
  {name:'Bob McGuire Park',short:'Bob McGuire',area:'Milpitas',time:'Cloud break',art:'garden',court:'#526e87',outer:'#748e79',fence:'#16352c',line:'#fffdf7',sun:'#f7fcff',accent:'#67caa9',shadow:[-.37,.24],banner:'BOB McGUIRE'},
  {name:'Riverview Park',short:'Riverview',area:'San José',time:'First light',art:'riverhomes',court:'#507b73',outer:'#7eac78',fence:'#29343e',line:'#fbffed',sun:'#fffae4',accent:'#38ecc8',shadow:[1.32,-.51],banner:'RIVERVIEW'},
- {name:'Encinal Park',short:'Encinal',area:'Sunnyvale',time:'Afternoon',art:'redwoods',court:'#417ca8',outer:'#3f826e',fence:'#123a30',line:'#f1f9ff',sun:'#fff6dc',accent:'#7bbef5',shadow:[-.68,.61],banner:'ENCINAL'}
+ {name:'Encinal Park',short:'Encinal',area:'Sunnyvale',time:'Afternoon',art:'redwoods',court:'#417ca8',outer:'#3f826e',fence:'#123a30',line:'#f1f9ff',sun:'#fff6dc',accent:'#7bbef5',shadow:[-.68,.61],banner:'ENCINAL'},
+ {name:'99 Ranch Market',short:'99 Ranch',area:'Milpitas Square',time:'Indoor · After hours',art:'ranch',indoor:true,court:'#197573',outer:'#213e54',line:'#fffced',sun:'#fff2df',accent:'#eb3431',shadow:[-.24,-.21],banner:'MILPITAS SQUARE'}
 ]
 export const attrs=['Forehand pace','Forehand spin','Forehand accuracy','Backhand pace','Backhand accuracy','Slice control','First serve pace','Serve accuracy & spin','Return consistency','Footwork acceleration','Defensive coverage','Volley touch','Overhead execution','Rally tolerance']
 export const tour=[

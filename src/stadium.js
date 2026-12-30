@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {marketCourt} from './market.js'
 import {emblem} from './brands.js'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {netY,POST,STICK} from './physics.js'
@@ -39,7 +40,7 @@ const groundFragment=`
  uniform vec3 court,apron,white;
  uniform vec2 shade;
  uniform float night;
- uniform float single,school,park;
+ uniform float single,school,park,indoor;
  varying vec2 coord;
  float noise(vec2 p){
   vec3 p3=fract(vec3(p.xyx)*.1031);
@@ -72,6 +73,40 @@ const groundFragment=`
   float mark=line(x,.025)*step(11.685,z)*step(z,11.785);
   float lines=max(max(service,border),mark);
   vec3 c=mix(base,white,lines);
+  // A resilient roll-out hard court over the polished shop floor.
+  // Use precisely the same line masks and dimensions as the outdoor venues.
+  if(indoor>.5){
+   float rim=max(x-9.34,z-18.37);
+   float halo=cos(1.1424*x)*.014+cos(.7854*z)*.018;
+   float occlusion=smoothstep(7.1,10.2,x)+smoothstep(16.5,20.,z);
+   c*=1.055+halo-.134*occlusion;
+   c+=.019*(smoothNoise(uv*1.5)-.5)+.037*(noise(floor(uv*270.))-.5);
+   // Satin highlights from the long ceiling fixtures seen at grazing angles.
+   vec3 viewRay=vec3(coord.x-cameraPosition.x,-cameraPosition.y,coord.y-cameraPosition.z);
+   vec2 mirror=coord+viewRay.xz*10./max(.5,cameraPosition.y);
+   float tubes=1.-smoothstep(.04,.9,abs(mod(mirror.x+2.75,5.5)-2.75));
+   tubes*=1.-smoothstep(1.05,1.97,abs(mod(mirror.y+2.,4.)-2.));
+   float glow=tubes*clamp(1.-fwidth(mirror.x)*.45,0.,1.);
+   if(rim>0.){
+    vec2 seams=abs(mod(coord+.32,.64)-.32);
+    float grout=max(line(seams.x,.006),line(seams.y,.006));
+    float trim=1.-smoothstep(0.,.33,rim);
+    c=vec3(.79,.748,.662)*(.988-.068*grout-.041*noise(floor(uv/.64))-.106*occlusion-.17*trim);
+    c+=.146*glow;
+    // The colored glow stops well outside the run-off. The four bays
+    // face one another across two independent through aisles.
+    vec3 bay=uv.x>0.?(uv.y<0.?vec3(-.15,.10,.17):vec3(.19,-.09,-.075))
+                    :(uv.y<0.?vec3(-.12,.13,.01):vec3(.177,.041,-.08));
+    float spill=smoothstep(10.,14.8,x)*(1.-smoothstep(3.86,6.4,abs(z-12.85)));
+    c+=bay*spill;
+   }else{
+    c+=vec3(.029,.04,.05)*glow;
+    c=mix(c,vec3(.96,.719,.319),.78*line(rim+.12,.018));
+    c*=1.-.29*(1.-smoothstep(0.,.17,z))*step(x,6.39);
+   }
+   gl_FragColor=vec4(c,1.);
+   return;
+  }
   float checker=smoothNoise(uv*.11);
   float edge=clamp((x-5.)*.14,0.,1.)+clamp((z-14.)*.18,0.,1.);
   float skyLight=1.12-.073*(uv.y/14.)-.093*(uv.x/8.)*sign(shade.x)+.038*checker-.145*edge;
@@ -345,6 +380,19 @@ function plate(key,src){
 }
 export function createStadium(stage,index,urls,singles){
  const arena=new T.Group(),fix=new Fixtures(),night=!!stage.night,park=index===1?1:index===3?2:index===2?3:0
+ const surface=new T.Mesh(stage.indoor?new T.PlaneGeometry(80,90):new T.PlaneGeometry(park?102:78,park?91:79).translate(park?9:-7,park?0:-20.5,0),new T.ShaderMaterial({
+  uniforms:{indoor:{value:+!!stage.indoor},park:{value:park},school:{value:index===0?1:0},court:{value:toRGB(stage.court)},apron:{value:toRGB(stage.outer)},white:{value:toRGB(stage.line)},shade:{value:new T.Vector2(...stage.shadow)},night:{value:night?1:0},single:{value:singles?1:0}},
+  vertexShader:groundVertex,fragmentShader:groundFragment
+ }))
+ surface.rotation.x=-P/2;arena.add(surface)
+ const sun=new T.DirectionalLight(stage.sun,2.21)
+ sun.position.set(-stage.shadow[0]*5,6,-stage.shadow[1]*5)
+ arena.add(sun,new T.HemisphereLight(night?0xa2ceff:0xeaf4ff,0x8391c3,1.67))
+ buildNet(arena,fix,stage.accent,singles)
+ if(stage.indoor){
+  arena.add(fix.build())
+  return marketCourt(arena,canvasTexture,key=>plate(key,urls[key]))
+ }
  const pano=plate(stage.art,urls[stage.art])
  pano.colorSpace=T.NoColorSpace
  const skyU={eye:{value:0},venue:{value:index},sky:{value:pano},base:{value:.81},h:{value:.36},school:{value:index===0||park?1:0},width:{value:.9},pan:{value:0}}
@@ -407,15 +455,6 @@ export function createStadium(stage,index,urls,singles){
   }`
  }))
  sky.renderOrder=-999;sky.frustumCulled=false;arena.add(sky)
- const surface=new T.Mesh(new T.PlaneGeometry(park?102:78,park?91:79).translate(park?9:-7,park?0:-20.5,0),new T.ShaderMaterial({
-  uniforms:{park:{value:park},school:{value:index===0?1:0},court:{value:toRGB(stage.court)},apron:{value:toRGB(stage.outer)},white:{value:toRGB(stage.line)},shade:{value:new T.Vector2(...stage.shadow)},night:{value:night?1:0},single:{value:singles?1:0}},
-  vertexShader:groundVertex,fragmentShader:groundFragment
- }))
- surface.rotation.x=-P/2;arena.add(surface)
- const sun=new T.DirectionalLight(stage.sun,2.21)
- sun.position.set(-stage.shadow[0]*5,6,-stage.shadow[1]*5)
- arena.add(sun,new T.HemisphereLight(night?0xa2ceff:0xeaf4ff,0x8391c3,1.67))
- buildNet(arena,fix,stage.accent,singles)
  if(!park&&index!==0)courtside(fix,index)
  const wind=fencingTexture(stage.fence),mesh=chainlink()
  wind.wrapS=mesh.wrapS=T.RepeatWrapping

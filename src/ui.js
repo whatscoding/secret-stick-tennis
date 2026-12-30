@@ -232,7 +232,7 @@ function profile(a){
   </div>`,'wide biobox')
 }
 function courts(a){
- return box('Choose a court',`<div class="venues">${venues.map((v,i)=>btn('court-'+i,`<span class="vista" style="background-image:var(--${v.art})"></span><span class="place"><small>${v.time}</small><b>${v.name}</b><em>${icon('pin')} ${v.area}</em></span>${a.cfg.stage===i?icon('check'):''}`,'venue'+(i===a.cfg.stage?' sel':''),i===a.cfg.stage?'data-first aria-pressed="true"':'')).join('')}</div>`,'wide venuesbox')
+ return box('Choose a court',`<div class="venues">${venues.map((v,i)=>btn('court-'+i,`<span class="vista" style="background-image:var(--${v.art})"></span><span class="place"><small>${v.time}</small><b>${v.name}</b><em>${icon('pin')} ${v.area}</em></span>${a.cfg.stage===i?icon('check'):''}`,'venue'+(v.indoor?' market-card':'')+(i===a.cfg.stage?' sel':''),i===a.cfg.stage?'data-first aria-pressed="true"':'')).join('')}</div>`,'wide venuesbox')
 }
 const field=(label,control,note='')=>`<div class="field"><div class="fieldname">${label}${note?`<small>${note}</small>`:''}</div>${control}</div>`
 const toggle=(cmd,on)=>btn(cmd,'<span></span><b>'+(on?'On':'Off')+'</b>','toggle'+(on?' on':''),'aria-pressed="'+!!on+'"')
@@ -262,6 +262,7 @@ function settings(a){
  ${a.pairing?.online?field('Phone racket',mini('pair',a.pairing.connected?'Paired':'Pair phone','phone'),'Beta · Use a second device for swipes or motion.'):''}
  ${field('Sound',toggle('mute',!p.mute))}
  ${field('Music',slider('music',p.music,'Music volume'))}
+ ${venues[a.match?.opts.stage??a.cfg.stage]?.indoor?field('Store announcements',toggle('pref-announcements',p.announcements),'Mandarin pages play through the store speakers with the music.'):''}
  ${field('Effects',slider('sfx',p.sfx,'Effects volume'))}
  ${cameraField(a)}
  ${mouseField(a)}
@@ -385,6 +386,12 @@ function parkTour(a){
      ${friends.map(i=>strip(i,portrait(i),roster[i].name,i===selected)).join('')}
     </div></section>`
  }
+ if(venues[a.match.opts.stage].indoor){
+  const stops={0:'Center court',1:'Seafood',2:'Butcher',4:'Produce',5:'Bakery',6:'Checkout'}
+  return `<section class="parkTour marketTour" role="dialog" aria-modal="true" aria-label="Look around 99 Ranch Market">
+   <header><div><small>99 Ranch Market · Milpitas Square</small><h2>${stops[id]}</h2></div>${round('close','close','Back to pause')}</header>
+   <div class="parkMenu">${segments('angle',stops,id)}</div></section>`
+ }
  return `<section class="parkTour" role="dialog" aria-modal="true" aria-label="Look around Riverview">
   <header><div><small>RIVERVIEW PARK · SAN JOSÉ</small><h2>${['Riverview Parkway','Court two · Doubles','Guadalupe River Trail'][id]}</h2></div>${round('close','close','Back to pause')}</header>
   <div class="parkMenu">
@@ -411,7 +418,8 @@ function pause(a){
  ${m.review?mini('review','Point review','trace')+mini('report','Court IQ','train'):''}
  ${m.lesson?mini('scenarios','Change drill','train'):''}
  ${mini('sideline','Bench cam','camera')}
- ${m.opts.stage===2?mini('tour','Look around','landscape')+mini('radio','Court two radio','music'):''}
+ ${(stage.indoor||m.opts.stage===2)?mini('tour','Look around','landscape'):''}
+ ${m.opts.stage===2?mini('radio','Court two radio','music'):''}
  ${a.view.film.last.length?mini('replay','Replay last point','replay'):''}
  ${mini('how','How to play','book')}${mini('settings','Settings','settings')}${mini('restart','Restart','history')}${mini('leave',m.drill?'End training':'Leave match','exit')}
  </div>`,'paused')

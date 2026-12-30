@@ -24,7 +24,7 @@ import {targetZone} from './target-test.js'
 import {Mixer} from './audio.js'
 import * as ui from './ui.js'
 const $=id=>document.getElementById(id)
-const prefDefaults={mute:false,radio:true,music:5,sfx:8,cam:3,eyeDefault:true,aimMode:0,mouse:0,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,hints:true,moments:true,detail:1,touch:0}
+const prefDefaults={mute:false,radio:true,announcements:true,music:5,sfx:8,cam:3,eyeDefault:true,aimMode:0,mouse:0,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,hints:true,moments:true,detail:1,touch:0}
 const statsDefaults={win:0,loss:0,rally:0,perfect:0,cups:0,fast:0,log:[],cup:null}
 const idKey='secretsticktennis.local.11.v1'
 const saved=()=>{
@@ -104,7 +104,10 @@ class Game{
   // account. A live-room invite always wins and retains its existing path.
   if(!this.popup&&!globalThis.gameSite?.room&&!location.hash){
    const params=new URLSearchParams(location.search),course=params.get('iq')
-   if(params.has('aim')){
+   if(params.get('court')==='99'){
+    const market=()=>{this.cfg.stage=venues.findIndex(v=>v.indoor);this.pick('quick')}
+    if(!globalThis.courtGate?.wait('quick',market))market()
+   }else if(params.has('aim')){
     this.dialog('how')
     this.action('tryAim')
    }else if(course==='singles'||course==='doubles'){
@@ -507,7 +510,7 @@ class Game{
    case 'watch':
     this.benchFocus=arg==='all'?-1:+arg;break
    case 'tour':
-    this.parkAngle=1;this.dialog('tour');return
+    this.parkAngle=venues[this.match.opts.stage].indoor?0:1;this.dialog('tour');return
    case 'angle':this.parkAngle=+arg;break
    case 'radio':this.dialog('radio');return
    case 'radioSwitch':this.pref.radio=!this.pref.radio;this.audio.update();break
@@ -702,7 +705,7 @@ class Game{
    this.hud=new Hud(this);this.view.draw(0)
    if(m.phase==='break')this.hud.notify({name:'point',side:m.point,why:m.reason,winner:m.winner})
    this.hud.draw(0)
-   this.audio.track(m.opts.stage===2?'river':'rush')
+   this.audio.track(venues[m.opts.stage].indoor?'market':m.opts.stage===2?'river':'rush')
   }else this.audio.track('pulse')
   for(const layer of source.layers)this.dialog(layer)
   this.t0=performance.now()
@@ -761,7 +764,7 @@ class Game{
    this.view.notify(e)
    this.audio.notify(e)
   }
-  this.audio.track(m.opts.stage===2?'river':'rush')
+  this.audio.track(venues[m.opts.stage].indoor?'market':m.opts.stage===2?'river':'rush')
   if(!feed)this.audio.ui('start')
   this.elapsed=0
   this.view.draw(.016)
@@ -832,6 +835,7 @@ class Game{
   }
   if(this.popup==='tour'){
    if(this.pref.motion)this.view.scenic.time+=dt
+   this.audio.market?.tick('tour')
    if(draw)this.view.draw(dt)
    return
   }
@@ -867,6 +871,7 @@ class Game{
   }
   if(this.ended){this.finish();return}
   this.audio.signatureClock(this.match)
+  if(!this.intro&&!this.match.last?.signature)this.audio.market?.tick(this.match.phase)
   if(draw){
    this.view.draw(dt)
    if(!this.intro&&!this.match.last?.signature)drawGesture(this.view.fx,this.inputs,this.view,this.match)
@@ -886,10 +891,10 @@ class Game{
 }
 function setArt(assets){
  for(const [key,data] of Object.entries(assets)){
-  if(data.startsWith('data:image/')&&!key.endsWith('Cels')&&!key.endsWith('Kit')&&!key.startsWith('jersey')&&!key.startsWith('encore')&&!key.startsWith('awakening')&&!key.startsWith('intense')&&key!=='logo')
+  if(!key.startsWith('market')&&data.startsWith('data:image/')&&!key.endsWith('Cels')&&!key.endsWith('Kit')&&!key.startsWith('jersey')&&!key.startsWith('encore')&&!key.startsWith('awakening')&&!key.startsWith('intense')&&key!=='logo')
    document.documentElement.style.setProperty('--'+key,'url("'+data+'")')
  }
- return venues.map(v=>v.art).concat('trail').filter(k=>assets[k]).map(k=>preloadCourt(k,assets[k]))
+ return venues.filter(v=>!v.indoor).map(v=>v.art).concat('trail','marketStock','marketFresh','marketSigns','marketAisle').filter(k=>assets[k]).map(k=>preloadCourt(k,assets[k]))
 }
 async function launch(){
  const courts=setArt(GAME_ASSETS)

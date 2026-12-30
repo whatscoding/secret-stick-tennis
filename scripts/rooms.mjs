@@ -23,14 +23,19 @@ const wave=(r,msg)=>{
  for(const p of live(r))send(p.peer,text)
 }
 const voiceSeats=r=>r.seats.map(p=>full(p)?p.voice||null:null)
-const setup=r=>({mode:r.doubles&&r.format!=='team'?'duo':'solo',players:r.players,stage:r.stage,format:r.format,auto:r.auto,alt:r.alt,cpu:r.cpu,guided:r.guided,signatures:r.signatures,connected:true,moments:false,together:!!r.together})
+// An already-open tab may only know the original four backgrounds. All
+// stages share the exact same court geometry and simulation. Give that tab
+// a supported backdrop instead of an undefined entry or a forced reload.
+const setup=(r,viewer)=>({mode:r.doubles&&r.format!=='team'?'duo':'solo',players:r.players,
+ stage:viewer&&viewer.courtCount<=r.stage?0:r.stage,format:r.format,auto:r.auto,alt:r.alt,cpu:r.cpu,
+ guided:r.guided,signatures:r.signatures,connected:true,moments:false,together:!!r.together})
 function cleanInputs(r){
  for(const p of slots(r)){p.input={};p.queue=[]}
 }
 function status(r){
  const owner=host(r)
  for(const p of live(r))send(p.peer,{t:'room',v:protocol,id:r.id,key:p.key,seat:p.slot,host:owner.slot,phase:r.phase,closed:!!r.closed,link:r.link,
-  config:setup(r),voices:voiceSeats(r),seats:r.seats.map(p=>p?{here:full(p),ready:p.ready}:null)})
+  config:setup(r,p),voices:voiceSeats(r),seats:r.seats.map(p=>p?{here:full(p),ready:p.ready}:null)})
 }
 function inLobby(r){
  r.phase='lobby';r.m=null;r.by=null;r.events=[];r.ticks=0;r.need=null
@@ -86,7 +91,7 @@ function hold(r,seat,reason){
 function stage(r,p,restore=false){
  const history=restore?r.m.reviews.map(wireReview):undefined
  const result=restore&&r.phase==='result'?pack(r.m,r.ticks,[],true):undefined
- send(p.peer,{t:'begin',seat:p.slot,config:setup(r),epoch:r.epoch,history,result})
+ send(p.peer,{t:'begin',seat:p.slot,config:setup(r,p),epoch:r.epoch,history,result})
 }
 function begin(r,now){
  r.ticks=0;r.epoch=id()
@@ -305,6 +310,7 @@ export class Rooms{
     player=room.seats[seat]={slot:seat,room,ready:false,order:++this.order,key:id(),queue:[],input:{}}
     clearReady(room)
    }
+   player.courtCount=Number.isInteger(v.courts)&&v.courts>=4?v.courts:4
    player.peer=peer;peer.player=player;player.gone=null;player.voice=null
    status(room)
    if(rejoin&&room.m)stage(room,player,true)

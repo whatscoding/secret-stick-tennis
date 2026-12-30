@@ -44,3 +44,12 @@
 .watchRow .portrait{width:100%;height:100%;display:block}
 .watchRow button:is(:hover,:focus-visible){border-color:white}
 @media(max-width:530px){.watchRow{flex-wrap:wrap;max-width:291px;gap:6px}.watchRow button{width:clamp(40px,12vw,48px);flex-shrink:0}}
+
+
+.marketTour .parkMenu{justify-content:center}
+.marketTour .parkMenu .segments{display:grid;width:min(880px,100%);grid-template-columns:repeat(6,1fr);background:#061a2fee}
+.marketTour .parkMenu .segments button{padding-inline:4px;font-size:clamp(14px,2.3vw,22px);min-height:42px}
+@media(max-width:635px){
+ .marketTour .parkMenu .segments{grid-template-columns:repeat(3,1fr)}
+ .marketTour .parkMenu .segments button{font-size:clamp(14px,4.5vw,19px)}
+}

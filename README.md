@@ -4,9 +4,11 @@
 
 **[Play in your browser](https://secretsticktennis.vercel.app/)** · [Try a swing](https://secretsticktennis.vercel.app/?aim) · [Singles IQ](https://secretsticktennis.vercel.app/?iq=singles) · [Doubles IQ](https://secretsticktennis.vercel.app/?iq=doubles)
 
-Twelve friends, four Bay Area courts, and a different signature shot for every player. Play on a phone or computer. Start in first person or change the camera in Settings.
+Twelve friends, five Bay Area venues, and a different signature shot for every player. Play on a phone or computer. Start in first person or change the camera in Settings.
 
 ## Get a match going
+
+- **[Play 99 Ranch after hours](https://secretsticktennis.vercel.app/?court=99)** — Take the court between the seafood tanks and produce at Milpitas Square. Each checkout register doubles as a scoreboard.
 
 - **With friends** — Open [the game](https://secretsticktennis.vercel.app/), choose **Play online**, then **Vs friends** or **Co-op vs CPU**. Copy the room invite into your group chat. Once everyone is ready, the host starts the match.
 - **On your own** — Choose **Play CPU** and try a seven-point tiebreak. Leave automatic footwork on for your first rally. Swing with the mouse or a swipe. Point the tip of the trail where you want the ball to go.

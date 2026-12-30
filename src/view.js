@@ -309,6 +309,12 @@ export class CourtView {
     this.venue.track(c,true)
     return
    }
+   if(this.venue.tour){
+    this.venue.tour(c,angle,time)
+    c.updateProjectionMatrix();c.updateMatrixWorld(true)
+    this.venue.track(c,true)
+    return
+   }
    const x=angle===1?(portrait?16.91:13.32)+Math.sin(time*.23)*1.07:Math.sin(time*.28)*1.25
    c.position.set(x,angle===1?6.72:5.53,angle===2?-21.74:angle===1?(portrait?26.9:25.1):21.74)
    c.lookAt(angle===1?portrait?18.07:16.72:0,angle===1?.19:.82,angle===1?3.14:0)
@@ -457,6 +463,7 @@ export class CourtView {
   else this.pointCamera(pose,dt,replay)
   if(!replay)this.parkTime+=dt
   const parkClock=replay?pose.clock:this.scenic?this.parkTime:pose.clock
+  this.venue.tick?.(this.options.motion?parkClock:0,m)
   if(this.neighbors)this.neighbors.tick(replay?pose.clock:this.parkTime,this.camera)
   const bench=this.scenic?.angle===3
   this.crew.tick(bench?{...pose,phase:'watch'}:pose,this.camera,parkClock,!this.options.motion)

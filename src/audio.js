@@ -1,3 +1,4 @@
+import {MarketAudio} from './market-audio.js'
 import {impactAt,landingAt,cut} from './finishers.js'
 // One gain bus per mix group. Audio starts only after the first user gesture.
 // Decode embedded bytes locally so opening the HTML with file:// works offline.
@@ -82,7 +83,8 @@ export class Mixer{
   if(!this.main)return
   this.set(this.main.gain,this.pref.mute||this.hidden?0:.88)
   this.set(this.fx.gain,this.pref.sfx/10)
-  this.set(this.music.gain,(this.pref.music/10)*(this.selected==='river'?(this.pref.radio===false?0:this.mellow?.105:.225):this.mellow?.087:this.selected==='rush'?.33:.42),.18)
+  this.market?.update()
+  this.set(this.music.gain,(this.pref.music/10)*(this.selected==='river'?(this.pref.radio===false?0:this.mellow?.105:.225):this.mellow?.087:this.selected==='market'?.269:this.selected==='rush'?.33:.42),.18)
  }
  get song(){
   return this.local.length?[this.local[this.radioIndex]?.title||'Your playlist','Local file','']:station[this.radioIndex]
@@ -127,6 +129,8 @@ export class Mixer{
  }
  track(title){
   this.selected=title
+  if(title==='market'&&this.context&&!this.market)this.market=new MarketAudio(this)
+  this.market?.setActive(title==='market'&&!this.hidden)
   for(const [id,b] of Object.entries(this.tracks)){
    clearTimeout(b.timer)
    if(id===title&&!this.hidden){
@@ -205,6 +209,7 @@ export class Mixer{
    case 'brake':this.sound('scuff',1.97,r,pan);break
    case 'bounce':this.sound('bounce',1.31,r*.73,pan);this.zip(193,77,.086,.18);break
    case 'hit':case 'release':{
+    if(this.market?.active)this.market.impact()
     if(this.selected==='river'&&this.park){
      const v=this.park.impact.gain,t=this.context.currentTime
      this.set(v,.73,.008)
@@ -238,6 +243,7 @@ export class Mixer{
     break
    }
    case 'point':
+    if(this.market?.active)this.zip(1962,1960,.109,.046,.405)
     this.sound('scuff',.74,r*.9,pan,.05)
     if(e.winner)this.sound('power',.66,.73,0,.28)
     this.zip(152,40,.37,.36);break
